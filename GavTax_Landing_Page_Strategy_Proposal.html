@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GavTax - Custom Landing Page Strategy Proposal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #ff0000;
+            --black: #0a0a0a;
+            --white: #ffffff;
+            --gray-dark: #1a1a1a;
+            --gray-medium: #666666;
+            --gray-light: #cccccc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--black);
+            color: var(--white);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 0.05em;
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            background: var(--black);
+            border-bottom: 1px solid var(--gray-dark);
+            z-index: 100;
+            padding: 1rem 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--gray-light);
+            text-decoration: none;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--red);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 6rem 2rem;
+            background: linear-gradient(180deg, var(--gray-dark) 0%, var(--black) 100%);
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 0.5rem;
+            color: var(--white);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--gray-light);
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+        }
+
+        .hero-red {
+            font-size: 5rem;
+            font-weight: 900;
+            color: var(--red);
+            display: block;
+            line-height: 1;
+            margin: 1rem 0;
+            font-family: 'Bebas Neue', sans-serif;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            color: var(--gray-light);
+            max-width: 600px;
+            margin: 0 auto 1rem;
+        }
+
+        .hero-meta {
+            color: var(--gray-medium);
+            font-size: 0.9rem;
+            margin-top: 2rem;
+        }
+
+        /* Sections */
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--white);
+            border-bottom: 3px solid var(--red);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .section-red {
+            background: var(--red);
+            max-width: 100%;
+            padding: 5rem 2rem;
+        }
+
+        .section-red * {
+            color: var(--white) !important;
+        }
+
+        .section-red h2 {
+            border-bottom-color: var(--white);
+        }
+
+        .section-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--gray-dark);
+            border: 2px solid var(--gray-medium);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 4px;
+        }
+
+        .card h3 {
+            font-size: 1.8rem;
+            color: var(--red);
+            margin-bottom: 1rem;
+        }
+
+        .card p {
+            color: var(--gray-light);
+            margin-bottom: 1rem;
+        }
+
+        /* ROI Tables */
+        .info-table {
+            background: var(--gray-dark);
+            border: 3px solid var(--white);
+            margin: 2rem 0;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--gray-medium);
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-row:nth-child(even) {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .info-value {
+            color: var(--red);
+            font-weight: 700;
+        }
+
+        /* Recommendations */
+        .rec-card {
+            background: var(--gray-dark);
+            border-left: 4px solid var(--red);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .rec-number {
+            display: inline-block;
+            background: var(--red);
+            color: var(--white);
+            width: 32px;
+            height: 32px;
+            text-align: center;
+            line-height: 32px;
+            font-weight: 700;
+            margin-right: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .rec-title {
+            display: inline;
+            font-size: 1.3rem;
+            color: var(--white);
+        }
+
+        .rec-content {
+            margin-top: 1rem;
+            color: var(--gray-light);
+        }
+
+        .rec-content ul {
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .rec-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Check Lists */
+        .check-list {
+            list-style: none;
+            margin-left: 0 !important;
+        }
+
+        .check-list li {
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .check-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--red);
+            font-weight: bold;
+        }
+
+        /* Impact Badge */
+        .impact-badge {
+            display: inline-block;
+            background: var(--red);
+            color: var(--white);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 0.75rem 1.5rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        /* Code/Example Boxes */
+        .example-box {
+            background: var(--black);
+            border: 1px solid var(--gray-medium);
+            padding: 1.5rem;
+            margin: 1rem 0;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            color: var(--gray-light);
+        }
+
+        .example-box strong {
+            color: var(--white);
+        }
+
+        .example-box em {
+            color: var(--red);
+            font-style: normal;
+        }
+
+        /* Two Column Grid */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-red {
+                font-size: 3rem;
+            }
+        }
+
+        /* Roadmap */
+        .roadmap-item {
+            background: var(--gray-dark);
+            border: 2px solid var(--gray-medium);
+            padding: 2rem;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .roadmap-item::before {
+            content: "";
+            position: absolute;
+            left: -2px;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--red);
+        }
+
+        .roadmap-phase {
+            color: var(--red);
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+        }
+
+        .roadmap-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 5rem 2rem;
+            background: var(--red);
+        }
+
+        .footer h2 {
+            font-size: 3rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+            border: none;
+        }
+
+        .footer p {
+            color: var(--white);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-note {
+            margin-top: 2rem;
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Niche Cards */
+        .niche-card {
+            background: var(--gray-dark);
+            border: 3px solid var(--red);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .niche-card h3 {
+            font-size: 2rem;
+            color: var(--red);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .niche-icon {
+            font-size: 2rem;
+        }
+
+        /* Platform Cards */
+        .platform-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .platform-card {
+            background: var(--gray-dark);
+            border: 2px solid var(--gray-medium);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .platform-card h4 {
+            font-size: 1.5rem;
+            color: var(--red);
+            margin-bottom: 1rem;
+        }
+
+        .platform-card ul {
+            text-align: left;
+            list-style: none;
+        }
+
+        .platform-card li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--gray-medium);
+            color: var(--gray-light);
+        }
+
+        .platform-card li:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <ul>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#strategy">Strategy</a></li>
+        <li><a href="#investment">Investment Seekers</a></li>
+        <li><a href="#realestate">Real Estate</a></li>
+        <li><a href="#advertising">Advertising</a></li>
+        <li><a href="#roadmap">Roadmap</a></li>
+    </ul>
+</nav>
+
+<section class="hero">
+    <h1>GAVTAX</h1>
+    <p class="hero-subtitle">Custom Landing Page & Advertising Strategy</p>
+    <span class="hero-red">SCALE SMARTER</span>
+    <p class="hero-description">Stop Answering the Same Questions. Start Attracting Pre-Qualified Clients.</p>
+    <p class="hero-description" style="font-size: 1rem;">Niche Landing Pages + Targeted Advertising = Qualified Leads on Autopilot</p>
+    <p class="hero-meta">Prepared by WeConquer Media | February 2026</p>
+</section>
+
+<section id="overview" class="section">
+    <h2>THE CHALLENGE</h2>
+
+    <div class="card">
+        <h3>Scaling Bottleneck Identified</h3>
+        <p>Your two most valuable client segments—<strong>Investment Seekers</strong> and <strong>Real Estate Professionals</strong>—come to you repeatedly asking similar questions. This creates a scaling problem:</p>
+        <ul style="color: var(--gray-light); margin-left: 1.5rem; margin-top: 1rem;">
+            <li>Time spent answering repetitive questions = time not spent on billable work</li>
+            <li>Generic website doesn't speak to specific client pain points</li>
+            <li>No system to pre-qualify leads before they contact you</li>
+            <li>Missed opportunity to position as THE expert for these niches</li>
+        </ul>
+    </div>
+
+    <div class="info-table">
+        <div class="info-row">
+            <span>Primary Niche #1:</span>
+            <span class="info-value">Investment Seekers</span>
+        </div>
+        <div class="info-row">
+            <span>Primary Niche #2:</span>
+            <span class="info-value">Real Estate Professionals</span>
+        </div>
+        <div class="info-row">
+            <span>Current Approach:</span>
+            <span>Generic website, answering same questions</span>
+        </div>
+        <div class="info-row">
+            <span>Recommended Approach:</span>
+            <span class="info-value">Niche Landing Pages + Paid Traffic</span>
+        </div>
+    </div>
+</section>
+
+<section id="strategy" class="section-red">
+    <div class="section-content">
+        <h2>THE SOLUTION</h2>
+
+        <p style="font-size: 1.3rem; margin-bottom: 2rem;">Create dedicated landing pages for each niche that:</p>
+
+        <div class="two-col">
+            <div class="card" style="background: rgba(0,0,0,0.3); border-color: var(--white);">
+                <h3 style="color: var(--white) !important;">ANSWER QUESTIONS UPFRONT</h3>
+                <p>Address the specific questions each client type asks BEFORE they contact you. This pre-qualifies leads and saves you time.</p>
+            </div>
+            <div class="card" style="background: rgba(0,0,0,0.3); border-color: var(--white);">
+                <h3 style="color: var(--white) !important;">POSITION YOU AS THE EXPERT</h3>
+                <p>Showcase your expertise, case studies, and results specifically for that niche. Generic doesn't convert—specific does.</p>
+            </div>
+            <div class="card" style="background: rgba(0,0,0,0.3); border-color: var(--white);">
+                <h3 style="color: var(--white) !important;">INCLUDE VIDEO CONTENT</h3>
+                <p>Record yourself speaking directly to their pain points. Video builds trust faster than text and positions you as an authority.</p>
+            </div>
+            <div class="card" style="background: rgba(0,0,0,0.3); border-color: var(--white);">
+                <h3 style="color: var(--white) !important;">DRIVE TARGETED TRAFFIC</h3>
+                <p>Use Meta and LinkedIn ads to drive your ideal clients directly to these niche pages—not your generic homepage.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="investment" class="section">
+    <h2>LANDING PAGE #1: INVESTMENT SEEKERS</h2>
+
+    <div class="niche-card">
+        <h3><span class="niche-icon">📈</span> Tax Strategy for Investors</h3>
+        <p>Create a dedicated page that speaks directly to people seeking tax guidance for their investment portfolios—stocks, crypto, retirement accounts, etc.</p>
+    </div>
+
+    <h3 style="font-size: 1.5rem; margin: 2rem 0 1rem; color: var(--white);">PAGE STRUCTURE RECOMMENDATIONS</h3>
+
+    <div class="rec-card">
+        <span class="rec-number">#1</span>
+        <h3 class="rec-title">HERO VIDEO</h3>
+        <div class="rec-content">
+            <p>Record a 2-3 minute video addressing their top concerns:</p>
+            <ul class="check-list">
+                <li>"Are you maximizing your investment tax deductions?"</li>
+                <li>"Do you know the tax implications of your crypto trades?"</li>
+                <li>"Is your retirement strategy tax-optimized?"</li>
+            </ul>
+            <div class="impact-badge">BUILDS IMMEDIATE TRUST</div>
+        </div>
+    </div>
+
+    <div class="rec-card">
+        <span class="rec-number">#2</span>
+        <h3 class="rec-title">FAQ SECTION</h3>
+        <div class="rec-content">
+            <p>Answer the questions you hear most from investment clients:</p>
+            <div class="example-box">
+                <strong>Example Questions to Address:</strong><br><br>
+                • How are capital gains taxed differently than regular income?<br>
+                • What records do I need to keep for my investment trades?<br>
+                • Can I offset gains with losses? How does tax-loss harvesting work?<br>
+                • What's the tax treatment for dividends vs. growth stocks?<br>
+                • How do I report cryptocurrency on my taxes?<br>
+                • What retirement account strategies minimize my tax burden?
+            </div>
+        </div>
+    </div>
+
+    <div class="rec-card">
+        <span class="rec-number">#3</span>
+        <h3 class="rec-title">CASE STUDIES / RESULTS</h3>
+        <div class="rec-content">
+            <p>Showcase specific results you've achieved for investment clients:</p>
+            <div class="example-box">
+                <em>"Helped a day trader save $47,000 by properly categorizing wash sales"</em><br><br>
+                <em>"Identified $23,000 in overlooked deductions for a crypto investor"</em><br><br>
+                <em>"Restructured retirement contributions to save client $15,000/year in taxes"</em>
+            </div>
+            <p style="margin-top: 1rem;">Use real numbers (with permission) or anonymized examples. Specific dollar amounts are more compelling than vague claims.</p>
+        </div>
+    </div>
+
+    <div class="rec-card">
+        <span class="rec-number">#4</span>
+        <h3 class="rec-title">CREDIBILITY INDICATORS</h3>
+        <div class="rec-content">
+            <ul class="check-list">
+                <li>CPA credentials prominently displayed</li>
+                <li>Years of experience with investment taxation</li>
+                <li>Any specialized certifications or training</li>
+                <li>Professional associations / memberships</li>
+                <li>Client testimonials (video if possible)</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="rec-card">
+        <span class="rec-number">#5</span>
+        <h3 class="rec-title">CLEAR CALL-TO-ACTION</h3>
+        <div class="rec-content">
+            <p>Make it easy to take the next step:</p>
+            <div class="example-box">
+                <strong>Primary CTA:</strong> "Schedule Your Investment Tax Strategy Session"<br><br>
+                <strong>Secondary CTA:</strong> "Download Our Investment Tax Checklist" (lead magnet for email capture)
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="realestate" class="section">
+    <h2>LANDING PAGE #2: REAL ESTATE PROFESSIONALS</h2>
+
+    <div class="niche-card">
+        <h3><span class="niche-icon">🏠</span> Tax Strategy for Real Estate</h3>
+        <p>Create a dedicated page for real estate investors, agents, property managers, and landlords who need specialized tax guidance.</p>
+    </div>
+
+    <h3 style="font-size: 1.5rem; margin: 2rem 0 1rem; color: var(--white);">PAGE STRUCTURE RECOMMENDATIONS</h3>
+
+    <div class="rec-card">
+        <span class="rec-number">#1</span>
+        <h3 class="rec-title">HERO VIDEO</h3>
+        <div class="rec-content">
+            <p>Record a 2-3 minute video addressing real estate tax concerns:</p>
+            <ul class="check-list">
+                <li>"Are you taking full advantage of depreciation?"</li>
+                <li>"Do you understand 1031 exchange requirements?"</li>
+                <li>"Is your rental income structured for maximum tax efficiency?"</li>
+            </ul>
+            <div class="impact-badge">POSITIONS YOU AS THE RE TAX EXPERT</div>
+        </div>
+    </div>
+
+    <div class="rec-card">
+        <span class="rec-number">#2</span>
+        <h3 class="rec-title">FAQ SECTION</h3>
+        <div class="rec-content">
+            <p>Answer the questions real estate clients ask most:</p>
+            <div class="example-box">
+                <strong>Example Questions to Address:</strong><br><br>
+                • How does depreciation work for rental properties?<br>
+                • What expenses can I deduct as a landlord?<br>
+                • How do 1031 exchanges work and when should I use one?<br>
+                • What's the difference between active and passive real estate income?<br>
+                • How are real estate agent commissions taxed?<br>
+                • What entity structure is best for my rental properties?<br>
+                • How do I handle property flipping vs. long-term holds?
+            </div>
+        </div>
+    </div>
+
+    <div class="rec-card">
+        <span class="rec-number">#3</span>
+        <h3 class="rec-title">CASE STUDIES / RESULTS</h3>
+        <div class="rec-content">
+            <p>Showcase specific results for real estate clients:</p>
+            <div class="example-box">
+                <em>"Helped a landlord with 5 properties save $32,000 through cost segregation study"</em><br><br>
+                <em>"Structured a 1031 exchange that deferred $185,000 in capital gains"</em><br><br>
+                <em>"Identified $18,000 in missed deductions for a real estate agent"</em>
+            </div>
+        </div>
+    </div>
+
+    <div class="rec-card">
+        <span class="rec-number">#4</span>
+        <h3 class="rec-title">SEGMENT BY CLIENT TYPE</h3>
+        <div class="rec-content">
+            <p>Consider sections or tabs for different real estate audiences:</p>
+            <ul class="check-list">
+                <li><strong>Landlords / Property Owners</strong> - Depreciation, expenses, passive income</li>
+                <li><strong>Real Estate Agents</strong> - Commission taxation, business deductions, vehicle expenses</li>
+                <li><strong>Property Flippers</strong> - Capital gains, dealer vs. investor status, timing strategies</li>
+                <li><strong>Commercial Real Estate</strong> - Complex depreciation, syndication, QOZ opportunities</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="rec-card">
+        <span class="rec-number">#5</span>
+        <h3 class="rec-title">CLEAR CALL-TO-ACTION</h3>
+        <div class="rec-content">
+            <div class="example-box">
+                <strong>Primary CTA:</strong> "Schedule Your Real Estate Tax Strategy Session"<br><br>
+                <strong>Secondary CTA:</strong> "Download Our Landlord Tax Deduction Checklist" (lead magnet)
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="advertising" class="section-red">
+    <div class="section-content">
+        <h2>ADVERTISING STRATEGY</h2>
+
+        <p style="font-size: 1.2rem; margin-bottom: 2rem;">Once the landing pages are built, drive targeted traffic using Meta (Facebook/Instagram) and LinkedIn.</p>
+
+        <div class="platform-grid">
+            <div class="platform-card" style="background: rgba(0,0,0,0.3); border-color: var(--white);">
+                <h4 style="color: var(--white) !important;">META (FACEBOOK/INSTAGRAM)</h4>
+                <ul>
+                    <li>Target by interests: real estate investing, stocks, crypto</li>
+                    <li>Target by behaviors: investment app users, property buyers</li>
+                    <li>Lookalike audiences from current client list</li>
+                    <li>Retargeting website visitors</li>
+                    <li>Video ads perform well for professional services</li>
+                    <li>Lower CPM, broader reach</li>
+                </ul>
+            </div>
+            <div class="platform-card" style="background: rgba(0,0,0,0.3); border-color: var(--white);">
+                <h4 style="color: var(--white) !important;">LINKEDIN</h4>
+                <ul>
+                    <li>Target by job title: Real Estate Agent, Investor, Property Manager</li>
+                    <li>Target by industry: Real Estate, Financial Services</li>
+                    <li>Target by company size for B2B</li>
+                    <li>Higher intent, more professional audience</li>
+                    <li>Best for high-value client acquisition</li>
+                    <li>Higher CPM but better quality leads</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card" style="background: rgba(0,0,0,0.3); border-color: var(--white); margin-top: 2rem;">
+            <h3 style="color: var(--white) !important;">CAMPAIGN STRUCTURE</h3>
+            <ul class="check-list" style="margin-top: 1rem;">
+                <li><strong>Campaign 1:</strong> Investment Seekers → Investment Landing Page</li>
+                <li><strong>Campaign 2:</strong> Real Estate Professionals → Real Estate Landing Page</li>
+                <li><strong>Retargeting:</strong> Anyone who visited pages but didn't convert</li>
+                <li><strong>Video Views Campaign:</strong> Build awareness and warm audience</li>
+            </ul>
+        </div>
+
+        <div class="card" style="background: rgba(0,0,0,0.3); border-color: var(--white); margin-top: 2rem;">
+            <h3 style="color: var(--white) !important;">GEOGRAPHIC TARGETING STRATEGY</h3>
+            <p style="margin: 1rem 0;">Start local, then expand. This keeps costs low while you optimize your funnel.</p>
+
+            <div class="info-table" style="background: rgba(0,0,0,0.2); border-color: rgba(255,255,255,0.5); margin: 1.5rem 0;">
+                <div class="info-row">
+                    <span>Current Locations:</span>
+                    <span style="color: var(--white); font-weight: 700;">Houston & Austin, Texas</span>
+                </div>
+            </div>
+
+            <p style="margin-bottom: 0.5rem;"><strong style="color: var(--white);">Recommended Expansion Path:</strong></p>
+            <ul class="check-list" style="margin-top: 0.5rem;">
+                <li><strong>Phase 1:</strong> Texas only (Houston, Austin, Dallas, San Antonio metro areas)</li>
+                <li><strong>Phase 2:</strong> Expand to neighboring states (Louisiana, Oklahoma, New Mexico, Arkansas)</li>
+                <li><strong>Phase 3:</strong> Go regional (full Southwest or Southern US)</li>
+                <li><strong>Phase 4:</strong> National (if capacity allows)</li>
+            </ul>
+
+            <p style="margin-top: 1.5rem; padding: 1rem; background: rgba(255,0,0,0.2); border-left: 3px solid var(--white);">
+                <strong style="color: var(--white);">Why Start Local:</strong> Lower ad costs, easier to build reputation, can handle client volume, and you can always serve clients virtually once trust is established. Prove the model in Texas first, then scale outward.
+            </p>
+        </div>
+
+        <div class="info-table" style="background: rgba(0,0,0,0.3); border-color: var(--white); margin-top: 2rem;">
+            <div class="info-row">
+                <span>Recommended Starting Budget:</span>
+                <span style="color: var(--white); font-weight: 700;">$1,500 - $3,000/month</span>
+            </div>
+            <div class="info-row">
+                <span>Split:</span>
+                <span>60% Meta / 40% LinkedIn (adjust based on results)</span>
+            </div>
+            <div class="info-row">
+                <span>Expected CPL (CPA):</span>
+                <span>$25-75 depending on niche and platform</span>
+            </div>
+            <div class="info-row">
+                <span>Key Metric to Track:</span>
+                <span style="color: var(--white); font-weight: 700;">Cost Per Qualified Consultation</span>
+            </div>
+        </div>
+
+        <div class="card" style="background: rgba(0,0,0,0.3); border-color: var(--white); margin-top: 2rem;">
+            <h3 style="color: var(--white) !important;">PROJECTED CALLS BOOKED</h3>
+            <p style="margin: 1rem 0;">Here's what you can realistically expect based on the budget range:</p>
+
+            <div class="info-table" style="background: rgba(0,0,0,0.2); border-color: rgba(255,255,255,0.5); margin: 1.5rem 0;">
+                <div class="info-row" style="background: rgba(255,255,255,0.05);">
+                    <span><strong>Monthly Ad Spend</strong></span>
+                    <span><strong>$1,500/month</strong></span>
+                    <span><strong>$3,000/month</strong></span>
+                </div>
+                <div class="info-row">
+                    <span>Avg. Cost Per Lead (local targeting)</span>
+                    <span>$40-50</span>
+                    <span>$40-50</span>
+                </div>
+                <div class="info-row">
+                    <span>Leads Generated / Month</span>
+                    <span>30-38</span>
+                    <span>60-75</span>
+                </div>
+                <div class="info-row">
+                    <span>Lead → Booked Call Rate</span>
+                    <span>25-35%</span>
+                    <span>25-35%</span>
+                </div>
+                <div class="info-row" style="background: rgba(255,0,0,0.2);">
+                    <span><strong>Calls Booked / Month</strong></span>
+                    <span style="color: var(--white); font-weight: 700;">8-12 calls</span>
+                    <span style="color: var(--white); font-weight: 700;">15-25 calls</span>
+                </div>
+                <div class="info-row" style="background: rgba(255,0,0,0.3);">
+                    <span><strong>Calls Booked / Week</strong></span>
+                    <span style="color: var(--white); font-weight: 700;">2-3 calls</span>
+                    <span style="color: var(--white); font-weight: 700;">4-6 calls</span>
+                </div>
+            </div>
+
+            <p style="margin-top: 1rem; font-size: 0.95rem;"><strong style="color: var(--white);">Assumptions:</strong></p>
+            <ul style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--gray-light);">
+                <li>Local Texas targeting (lower CPL than national)</li>
+                <li>Niche landing pages with video (higher conversion than generic pages)</li>
+                <li>25-35% of leads book a call (industry average for professional services)</li>
+                <li>Numbers improve over time as you optimize ads and landing pages</li>
+            </ul>
+
+        </div>
+    </div>
+</section>
+
+<section id="roadmap" class="section">
+    <h2>IMPLEMENTATION ROADMAP</h2>
+
+    <div class="roadmap-item">
+        <div class="roadmap-phase">PHASE 1</div>
+        <h3 class="roadmap-title">Build Landing Pages (In-House)</h3>
+        <ul class="check-list">
+            <li>Document the top 10 questions each niche asks</li>
+            <li>Write FAQ content answering each question</li>
+            <li>Record hero videos for each page (2-3 minutes each)</li>
+            <li>Gather case studies and testimonials</li>
+            <li>Build pages using your existing website platform</li>
+            <li>Set up contact forms / scheduling integration</li>
+        </ul>
+    </div>
+
+    <div class="roadmap-item">
+        <div class="roadmap-phase">PHASE 2</div>
+        <h3 class="roadmap-title">Create Lead Magnets</h3>
+        <ul class="check-list">
+            <li>Investment Tax Checklist (PDF download)</li>
+            <li>Landlord Deduction Guide (PDF download)</li>
+            <li>Set up email capture and automated follow-up</li>
+        </ul>
+    </div>
+
+    <div class="roadmap-item">
+        <div class="roadmap-phase">PHASE 3</div>
+        <h3 class="roadmap-title">Launch Advertising</h3>
+        <ul class="check-list">
+            <li>Set up Meta Business Manager and ad account</li>
+            <li>Set up LinkedIn Campaign Manager</li>
+            <li>Install tracking pixels on landing pages</li>
+            <li>Create initial ad creative (use your video content)</li>
+            <li>Launch test campaigns with small budget</li>
+            <li>Monitor and optimize based on results</li>
+        </ul>
+    </div>
+
+    <div class="roadmap-item">
+        <div class="roadmap-phase">PHASE 4</div>
+        <h3 class="roadmap-title">Optimize & Scale</h3>
+        <ul class="check-list">
+            <li>Analyze which ads and audiences perform best</li>
+            <li>A/B test landing page elements</li>
+            <li>Scale budget on winning campaigns</li>
+            <li>Add retargeting campaigns</li>
+            <li>Build lookalike audiences from converters</li>
+        </ul>
+    </div>
+</section>
+
+<section class="footer">
+    <h2>RECOMMENDATION SUMMARY</h2>
+    <p>Build 2 niche landing pages targeting your highest-value client segments.</p>
+    <p>Answer their questions upfront. Position yourself as THE expert.</p>
+    <p>Drive targeted traffic from Meta and LinkedIn.</p>
+    <p class="footer-note">This strategy allows you to scale without scaling your time—<br>the pages do the qualifying work for you, 24/7.</p>
+</section>
+
+</body>
+</html>
